@@ -177,7 +177,7 @@ def main():
         col_sec = st.container()
         
         with col_sec:
-            options = ["Parametrização do Modelo", "Avaliação das Alternativas", "Classificação Final"]
+            options = ["Cadastro das Demandas", "Parametrização do Modelo", "Avaliação das Alternativas", "Classificação Final"]
             
             if "selected_section" not in st.session_state:
                 st.session_state.selected_section = options[0]
@@ -207,15 +207,11 @@ def main():
             # Menu "Perfis de Classe" ocultado temporariamente da navegação
             selected_menu = st.radio(
                 "Opções de Parametrização:",
-                ["Cadastro das Demandas", "Números Fuzzy", "Critérios", "Pesos", "Classes"],
+                ["Números Fuzzy", "Critérios", "Pesos", "Classes"],
                 key="sidebar_menu_param",
             )
         elif secao == "Avaliação das Alternativas":
-            selected_menu = st.radio(
-                "Opções de Avaliação:",
-                ["Alternativas"],
-                key="sidebar_menu_eval",
-            )
+            selected_menu = "Alternativas"
         else:
             selected_menu = st.radio(
                 "Opções de Classificação:",
@@ -231,7 +227,7 @@ def main():
     system_data.update_from_state(st.session_state)
 
     # 3. Renderização Condicional da Navegação
-    if secao == "Parametrização do Modelo" and selected_menu == "Cadastro das Demandas":
+    if secao == "Cadastro das Demandas":
         render_alternatives()
 
     elif selected_menu == "Perfis de Classe":

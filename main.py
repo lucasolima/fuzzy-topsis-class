@@ -204,15 +204,16 @@ def main():
         if secao == "Cadastro das Demandas":
             selected_menu = "Alternativas"
         elif secao == "Parametrização do Modelo":
+            # Menu "Perfis de Classe" ocultado temporariamente da navegação
             selected_menu = st.radio(
                 "Opções de Parametrização:",
-                ["Cadastro das Demandas", "Perfis de Classe", "Números Fuzzy", "Critérios"],
+                ["Cadastro das Demandas", "Números Fuzzy", "Critérios", "Pesos", "Classes"],
                 key="sidebar_menu_param",
             )
         elif secao == "Avaliação das Alternativas":
             selected_menu = st.radio(
                 "Opções de Avaliação:",
-                ["Pesos", "Classes", "Alternativas"],
+                ["Alternativas"],
                 key="sidebar_menu_eval",
             )
         else:
@@ -244,7 +245,7 @@ def main():
         from src.ui.criteria_config import render_criteria
         render_criteria()
 
-    elif secao == "Avaliação das Alternativas" and selected_menu == "Classes":
+    elif selected_menu == "Classes":
         from src.ui.criteria_config import render_criteria_thresholds
         render_criteria_thresholds()
         

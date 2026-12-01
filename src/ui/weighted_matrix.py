@@ -1,7 +1,29 @@
 import streamlit as st
 import html
+import unicodedata
 from src.core.data_repository import system_data
 from src.services.ftopsis_service import FTopsisService
+
+
+PRIORITY_COLORS = {
+    "alta": "#d9ead3",
+    "media": "#fff2cc",
+    "baixa": "#f4cccc",
+}
+
+
+def _priority_style(label):
+    normalized = unicodedata.normalize("NFKD", str(label).lower())
+    normalized = "".join(char for char in normalized if not unicodedata.combining(char))
+    for priority, color in PRIORITY_COLORS.items():
+        if priority in normalized:
+            return f"background-color: {color}; color: #333;"
+    return ""
+
+
+def _alternative_registration_order(alt_id):
+    suffix = str(alt_id).removeprefix("ALT")
+    return (0, int(suffix)) if suffix.isdigit() else (1, str(alt_id))
 
 
 # Helper function to display and clear messages from session state
@@ -91,10 +113,12 @@ def _calculate_classification(
     ideals_cci = ftopsis_service.calculate_cci_ideais(ideals_distances)
     label_order = list(next(iter(ideals_cci.values())).keys()) if ideals_cci else []
     cci_rows = []
+    ordered_alt_ids = sorted(alternatives, key=_alternative_registration_order)
+    display_codes = {alt_id: f"DC{index}" for index, alt_id in enumerate(ordered_alt_ids, start=1)}
 
-    for alt_id, info_cci in ideals_cci.items():
-        alt_nome = alternatives.get(alt_id, alt_id)
-        row = {"Alternativa": alt_nome}
+    for alt_id in sorted(ideals_cci, key=_alternative_registration_order):
+        info_cci = ideals_cci[alt_id]
+        row = {"Alternativa": display_codes.get(alt_id, alt_id)}
 
         best_class = None
         greater_cci = -1.0
@@ -159,10 +183,12 @@ def render_weighted_matrix():
             formatted_row.append({"value": row["Alternativa"]})
             for label in label_order:
                 value = row[label]
-                is_max = value == max_cci
-                style = "background-color: #2e7b32; color: white; font-weight: bold;" if is_max else ""
+                style = _priority_style(label) if value == max_cci else ""
                 formatted_row.append({"value": f"{value:.3f}", "style": style})
-            formatted_row.append({"value": row["Classe Recomendada"]})
+            formatted_row.append({
+                "value": row["Classe Recomendada"],
+                "style": _priority_style(row["Classe Recomendada"]),
+            })
             table_rows.append(formatted_row)
 
         _render_html_table(headers, table_rows)
@@ -190,9 +216,9 @@ def render_weighted_matrix():
 
         ranking_rows = [
             [
-                {"value": item["Alternativa"]},
-                {"value": f'{item["Pontuação"]:.3f}'},
-                {"value": item["Classe"]},
+                {"value": item["Alternativa"], "style": _priority_style(item["Classe"])},
+                {"value": f'{item["Pontuação"]:.3f}', "style": _priority_style(item["Classe"])},
+                {"value": item["Classe"], "style": _priority_style(item["Classe"])},
             ]
             for item in ranking_data
         ]

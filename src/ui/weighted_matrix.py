@@ -33,7 +33,8 @@ def _render_html_table(headers, rows):
     table_html = f"""
     <style>
         .ftopsis-table {{
-            width: 100%;
+            width: max-content;
+            max-width: 100%;
             border-collapse: collapse;
         }}
         .ftopsis-table th, .ftopsis-table td {{
@@ -187,15 +188,12 @@ def render_weighted_matrix():
 
         ranking_data.sort(key=lambda item: (item["ordem_classe"], -item["Pontuação"]))
 
-        st.dataframe(
+        ranking_rows = [
             [
-                {
-                    "Alternativa": item["Alternativa"],
-                    "Pontuação": f'{item["Pontuação"]:.3f}',
-                    "Classe": item["Classe"],
-                }
-                for item in ranking_data
-            ],
-            hide_index=True,
-            use_container_width=True,
-        )
+                {"value": item["Alternativa"]},
+                {"value": f'{item["Pontuação"]:.3f}'},
+                {"value": item["Classe"]},
+            ]
+            for item in ranking_data
+        ]
+        _render_html_table(["Alternativa", "Pontuação", "Classe"], ranking_rows)

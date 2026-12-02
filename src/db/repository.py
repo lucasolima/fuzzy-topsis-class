@@ -18,6 +18,11 @@ from src.db.models import (
 from src.db.session import SessionLocal, init_db
 
 
+def _alternative_code_order(code: str) -> tuple[int, int | str]:
+    suffix = code.removeprefix("ALT")
+    return (0, int(suffix)) if code.startswith("ALT") and suffix.isdigit() else (1, code)
+
+
 def list_projects() -> dict[int, str]:
     with SessionLocal() as session:
         projects = session.scalars(select(Project).order_by(Project.id)).all()
@@ -68,8 +73,8 @@ def load_project_state(project_id: int) -> dict[str, Any]:
         alternatives_rows = session.scalars(
             select(Alternative)
             .where(Alternative.project_id == project_id)
-            .order_by(Alternative.code)
         ).all()
+        alternatives_rows.sort(key=lambda alt: _alternative_code_order(alt.code))
         alternatives = {alt.code: alt.name for alt in alternatives_rows}
         alternative_by_id = {alt.id: alt for alt in alternatives_rows}
 

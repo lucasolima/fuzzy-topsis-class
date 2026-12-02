@@ -154,6 +154,38 @@ def render_criteria():
     _display_and_clear_messages()
     st.header("Parametrização dos Critérios")
     st.markdown("Cadastre os critérios (Benefício ou Custo), as descrições de valoração e os termos linguísticos mínimos aceitos por classe em relação a este critério.")
+    st.markdown(
+        """
+        <style>
+            div[data-testid="stHorizontalBlock"]:has(input[aria-label="Descrição"]) {
+                width: 66rem !important;
+                max-width: calc(100vw - 6rem) !important;
+            }
+            div[data-testid="stHorizontalBlock"]:has(input[aria-label="Descrição"]) input,
+            div[data-testid="stHorizontalBlock"]:has(input[aria-label="Descrição"]) [role="combobox"],
+            div[data-testid="stHorizontalBlock"]:has(input[aria-label="Descrição"]) [data-baseweb="select"] * {
+                font-size: 1.2rem !important;
+            }
+            div[data-testid="stHorizontalBlock"]:has(input[aria-label="Nome do Critério"]) {
+                width: 66rem !important;
+                max-width: calc(100vw - 6rem) !important;
+            }
+            div[data-testid="stHorizontalBlock"]:has(input[aria-label="Nome do Critério"]) input,
+            div[data-testid="stHorizontalBlock"]:has(input[aria-label="Nome do Critério"]) [data-baseweb="select"] {
+                font-size: 1.2rem !important;
+            }
+            .criteria-description-header {
+                display: grid;
+                grid-template-columns: 5fr 2fr 2fr 1fr;
+                gap: 1rem;
+                width: 66rem;
+                max-width: calc(100vw - 6rem);
+                font-weight: 700;
+            }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     
     _init_criteria_draft()
     project_id = st.session_state.get("current_project_id", "default")
@@ -221,10 +253,14 @@ def render_criteria():
                 
                 # Headers das descrições
                 if len(crit_data["descriptions"]) > 0:
-                    hd1, hd2, hd3, hd_del = st.columns([5, 2, 2, 1])
-                    with hd1: st.write("**Descrição**")
-                    with hd2: st.write("**Termo Alternativa**")
-                    with hd3: st.write("**Termo Peso**")
+                    st.markdown(
+                        """
+                        <div class="criteria-description-header">
+                            <div>Descrição</div><div>Termo Alternativa</div><div>Termo Peso</div><div></div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
 
                 for i, desc in enumerate(crit_data["descriptions"]):
                     cd1, cd2, cd3, cd_del = st.columns([5, 2, 2, 1])

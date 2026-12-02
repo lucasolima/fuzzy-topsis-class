@@ -29,7 +29,7 @@ def render_evaluations():
     _display_and_clear_messages()
     st.header("Avaliação das Demandas")
     st.markdown(
-        "Para cada demanda, selecione o nível de prioridade que melhor representa o critério sendo avaliado."
+        "Para cada demanda, selecione o nível de prioridade que melhor representa o critério sendo avaliado. "
         "As alterações só são aplicadas ao clicar em **Salvar Avaliações**."
     )
     

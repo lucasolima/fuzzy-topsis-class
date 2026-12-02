@@ -127,6 +127,28 @@ def render_fuzzy_config_table(
     key_prefix: str = "",
 ):
     """Função genérica para renderizar a tabela de configurações fuzzy."""
+    st.markdown(
+        """
+        <style>
+            div[data-testid="stHorizontalBlock"]:has(input[aria-label="Termo"]) {
+                width: 66rem !important;
+                max-width: calc(100vw - 6rem) !important;
+            }
+            div[data-testid="stHorizontalBlock"]:has(input[aria-label="Termo"]) input {
+                font-size: 1.2rem !important;
+            }
+            .fuzzy-config-header {
+                display: grid;
+                grid-template-columns: 1.5fr 2.5fr 2.5fr 2.5fr 2.5fr 0.8fr;
+                gap: 1rem;
+                width: 66rem;
+                max-width: calc(100vw - 6rem);
+                font-weight: 700;
+            }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     st.subheader(title)
 
     fuzzy_keys = list(fuzzy_terms.keys())
@@ -135,17 +157,19 @@ def render_fuzzy_config_table(
         messages.append(("info", f"Nenhum termo cadastrado em {title}. Clique no botão abaixo para adicionar."))
     else:
         # Cabeçalhos da tabela
-        col_term, col_desc, col_l, col_m, col_u, col_del = st.columns([2, 3, 2, 2, 2, 1])
-        with col_term: st.write("**Termo**")
-        with col_desc: st.write("**Descrição**")
-        with col_l: st.write("**l**")
-        with col_m: st.write("**m**")
-        with col_u: st.write("**u**")
+        st.markdown(
+            """
+            <div class="fuzzy-config-header">
+                <div>Termo</div><div>Descrição</div><div>l</div><div>m</div><div>u</div><div></div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
         
         for key in fuzzy_keys:
             data = fuzzy_terms[key]
             
-            col_term, col_desc, col_l, col_m, col_u, col_del = st.columns([2, 3, 2, 2, 2, 1])
+            col_term, col_desc, col_l, col_m, col_u, col_del = st.columns([1.5, 2.5, 2.5, 2.5, 2.5, 0.8])
             
             # Usando uma string única por base (dict_name) para não conflitar chaves
             k_base = f"{key_prefix}{dict_name}_{key}"

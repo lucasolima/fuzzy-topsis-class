@@ -67,6 +67,24 @@ def render_alternatives():
     )
 
     st.subheader("Lista das Demandas")
+    st.markdown(
+        """
+        <style>
+            div[data-testid="stHorizontalBlock"]:has(input[placeholder^="Digite o nome da alternativa"]) {
+                width: fit-content !important;
+                max-width: 100% !important;
+            }
+            div[data-testid="stTextInput"]:has(input[placeholder^="Digite o nome da alternativa"]) {
+                width: 42rem !important;
+                max-width: calc(100vw - 6rem) !important;
+            }
+            input[placeholder^="Digite o nome da alternativa"] {
+                font-size: 1.2rem !important;
+            }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 
     _init_alternatives_draft()
     project_id = st.session_state.get("current_project_id", "default")

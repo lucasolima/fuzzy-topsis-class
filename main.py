@@ -92,9 +92,9 @@ def main():
         def _modal_body():
             st.write("Selecione qual etapa da parametrização deseja configurar:")
             
-            if st.button("👥 Perfis de Classe", key="modal_btn_perfis", use_container_width=True):
+            if st.button("👥 Cadastro das Classes", key="modal_btn_perfis", use_container_width=True):
                 st.session_state.selected_section = "Parametrização do Modelo"
-                st.session_state.sidebar_menu_param = "Perfis de Classe"
+                st.session_state.sidebar_menu_param = "Cadastro das Classes"
                 st.rerun()
                 
             if st.button("🔢 Números Fuzzy", key="modal_btn_fuzzy", use_container_width=True):
@@ -204,10 +204,10 @@ def main():
         if secao == "Cadastro das Demandas":
             selected_menu = "Alternativas"
         elif secao == "Parametrização do Modelo":
-            # Menu "Perfis de Classe" ocultado temporariamente da navegação
+            # Menu "Cadastro das Classes" ocultado temporariamente da navegação
             selected_menu = st.radio(
                 "Opções de Parametrização:",
-                ["Números Fuzzy", "Critérios", "Pesos", "Classes"],
+                ["Números Fuzzy", "Critérios", "Pesos", "Perfis de Classe"],
                 key="sidebar_menu_param",
             )
         elif secao == "Avaliação das Alternativas":
@@ -230,7 +230,7 @@ def main():
     if secao == "Cadastro das Demandas":
         render_alternatives()
 
-    elif selected_menu == "Perfis de Classe":
+    elif selected_menu == "Cadastro das Classes":
         from src.ui.classes_config import render_classes
         render_classes()
         
@@ -241,7 +241,7 @@ def main():
         from src.ui.criteria_config import render_criteria
         render_criteria()
 
-    elif selected_menu == "Classes":
+    elif selected_menu == "Perfis de Classe":
         from src.ui.criteria_config import render_criteria_thresholds
         render_criteria_thresholds()
         

@@ -21,11 +21,6 @@ def _priority_style(label):
     return ""
 
 
-def _alternative_registration_order(alt_id):
-    suffix = str(alt_id).removeprefix("ALT")
-    return (0, int(suffix)) if suffix.isdigit() else (1, str(alt_id))
-
-
 # Helper function to display and clear messages from session state
 def _display_and_clear_messages():
     if "messages" in st.session_state and st.session_state.messages:
@@ -113,9 +108,14 @@ def _calculate_classification(
     ideals_cci = ftopsis_service.calculate_cci_ideais(ideals_distances)
     label_order = list(next(iter(ideals_cci.values())).keys()) if ideals_cci else []
     cci_rows = []
-    ordered_alt_ids = sorted(alternatives, key=_alternative_registration_order)
+    ordered_alt_ids = list(alternatives.keys())
     display_codes = {alt_id: f"DC{index}" for index, alt_id in enumerate(ordered_alt_ids, start=1)}
-    for alt_id in sorted(ideals_cci, key=_alternative_registration_order):
+    order_index = {alt_id: index for index, alt_id in enumerate(ordered_alt_ids)}
+    ordered_cci_ids = sorted(
+        ideals_cci,
+        key=lambda alt_id: (order_index.get(alt_id, len(order_index)), str(alt_id)),
+    )
+    for alt_id in ordered_cci_ids:
         info_cci = ideals_cci[alt_id]
         row = {
             "Alternativa": alternatives.get(alt_id, alt_id),

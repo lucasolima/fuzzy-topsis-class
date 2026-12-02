@@ -113,9 +113,14 @@ def _calculate_classification(
     ideals_cci = ftopsis_service.calculate_cci_ideais(ideals_distances)
     label_order = list(next(iter(ideals_cci.values())).keys()) if ideals_cci else []
     cci_rows = []
+    ordered_alt_ids = sorted(alternatives, key=_alternative_registration_order)
+    display_codes = {alt_id: f"DC{index}" for index, alt_id in enumerate(ordered_alt_ids, start=1)}
     for alt_id in sorted(ideals_cci, key=_alternative_registration_order):
         info_cci = ideals_cci[alt_id]
-        row = {"Alternativa": alternatives.get(alt_id, alt_id)}
+        row = {
+            "Alternativa": alternatives.get(alt_id, alt_id),
+            "Código de exibição": display_codes.get(alt_id, alt_id),
+        }
 
         best_class = None
         greater_cci = -1.0
@@ -177,7 +182,7 @@ def render_weighted_matrix():
         for row in cci_rows:
             max_cci = max((row[label] for label in label_order), default=0.0)
             formatted_row = []
-            formatted_row.append({"value": row["Alternativa"]})
+            formatted_row.append({"value": row["Código de exibição"]})
             for label in label_order:
                 value = row[label]
                 style = _priority_style(label) if value == max_cci else ""

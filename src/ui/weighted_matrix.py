@@ -141,9 +141,9 @@ def render_weighted_matrix():
     if "messages" not in st.session_state:
         st.session_state.messages = []
     _display_and_clear_messages()
-    st.header("Classificação Final")
+    st.header("Coeficientes de Proximidade - CCi")
     st.markdown(
-        "Classificação das demandas por perfil de prioridade. **O maior CCi indica a classe recomendada para cada demanda.**"
+        "O maior CCi indica a classe recomendada para cada demanda."
     )
 
     alternatives = system_data.get_alternatives()
@@ -196,7 +196,7 @@ def render_weighted_matrix():
         _render_html_table(headers, table_rows)
 
         st.markdown("---")
-        st.header("Ranking Final")
+        st.header("Classificação Final")
         st.markdown("Lista das demandas avaliadas, ordenadas por **maior CCi** e **classe recomendada**.")
 
         # Dicionário de peso para ordenação das classes

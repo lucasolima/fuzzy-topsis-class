@@ -75,7 +75,7 @@ def render_decision_matrix():
         st.dataframe(matrix_data, hide_index=True, use_container_width=True)
 
     st.markdown("---")
-    st.header("Matriz dos Critérios")
+    st.header("Matriz dos Pesos dos Critérios")
     st.markdown(
         "Representação tabular da ponderação dos critérios. Utilize para verificar se a ponderação foi realizada corretamente."
     )
